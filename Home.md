@@ -38,7 +38,7 @@ Big thanks to creators of these third party libraries and software tools:
 * C++ and the standard template library itself
 
 Here is an older demo of the engine in self play using the MCTS and the Materialistic evaluation function.
-Here the engine's decision making is purely based on exchanging pieces and winning. The search is limited by to a few seconds. The engine struggles when it can't find opportunities to get an advantage by capture opponents pieces or win withing its search space. 
+Here the engine's decision making is purely based on exchanging pieces and winning. The search is limited to a few seconds. The engine struggles when it can't find opportunities to get an advantage by capture opponents pieces or win withing its search space. 
 
 [Demo of current progress](https://youtu.be/SBHe5fJVbHY)
 
