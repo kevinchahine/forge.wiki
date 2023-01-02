@@ -42,10 +42,12 @@ Here the engine's decision making is purely based on exchanging pieces and winni
 
 [Demo of current progress](https://youtu.be/SBHe5fJVbHY)
 
-A few bugs which were fixed in later commits were shown in significantly improve the engines search performance. In previous commits, the MCTS implementation was idly search the same trajectory contributing no meaningful work. After the bug fix, the engine consistently searches more nodes per second. It still struggles with piece placement because it has no notion of where pieces should be. It only considers winning and capturing opponents.
+A few bugs were fixed and show significant improvements the engines search performance. These bug fixes made the search more efficient by preventing duplication of work. In previous commits, the MCTS implementation idly searched the same trajectory contributing no meaningful work. After the bug fix, the engine consistently searches more nodes per second. It still struggles with piece placement because it has no notion of where pieces should be. It only considers winning and the capturing opponents pieces. Current development will attempt to fix these issues using a trained Neural Network (MLP).
 
 [Better Demo. Monte Carlo Tree Search self play. Optimized with bug fixes.](https://youtu.be/-K6fJgHVSGQ)
 
 Current development will support a Neural Network evaluation function. Once trained this will allow the engine to perform better moves even if captures or checkmates are not discovered in the limited search space. The NN and training is done using the C++ front end of PyTorch. 
 
 Also the concurrent MCTS is being fixed to increase the number of moves the algorithm search's leading to better and better decision making.
+
+Help contributing to this project is greatly appreciated. 
