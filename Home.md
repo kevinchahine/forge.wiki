@@ -50,4 +50,4 @@ Current development will support a Neural Network evaluation function. Once trai
 
 Also the concurrent MCTS is being fixed to increase the number of moves the algorithm search's leading to better and better decision making.
 
-Help contributing to this project is greatly appreciated. 
+Contributions to this project are greatly appreciated. 
