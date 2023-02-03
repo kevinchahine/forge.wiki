@@ -1,8 +1,6 @@
 Welcome to the forge wiki!
 
-This page describes the forge chess engine. This chess engine is implemented in C++. The goal of this project is to develop a new and powerful chess engine which can compete with other engines including Stockfish, LC0, and SlowChess. It is a project that can be used to practice AI, ML and high performance computing. A unique feature of this engine is its ability to use different search algorithms and evaluation functions. Currently it supports decision making using: MiniMax and Monte-Carlo Tree Search (MCTS). The evaluation functions used in this engine are: materialistic, random-rollout, and neural network (MLP).
-
-![Forge Self Play](https://drive.google.com/file/d/1sFAeyKVDGzrGkf6Aubf8ivdEwgzUnpOj/view?usp=share_link)
+Forge is a new, free UCI chess engine implemented in C++. It is a complete chess engine which supports a terminal based user interface and UCI protocol to be used with UCI-compatible graphical user interfaces. The goal of this project is to develop a new and powerful chess engine which can compete with engines including Stockfish, LC0, and SlowChess. It is a project that can be used to practice AI, ML and high performance computing. A unique feature of this engine is its ability to use different search algorithms and evaluation functions. Currently it supports decision making using: MiniMax and Monte-Carlo Tree Search (MCTS). The evaluation functions used in this engine are: materialistic, random-rollout, and neural network (MLP).
 
 Here is a demo of the current version in self play. It searches using MCTS and evaluates positions by counting pieces (materialistic). Somehow, it starts by moving its central pawns like most new chess players are taught. It does this on its own without using an opening database.
 
@@ -43,15 +41,15 @@ Big thanks to creators of these third party libraries and software tools:
 * C++ and the standard template library itself
 
 Here is an older demo of the engine in self play using the MiniMax search and the Materialistic evaluation function.
-Here the engine's decision making is purely based on exchanging pieces and winning. The search is limited to a few seconds. The engine struggles when it can't find opportunities to get an advantage by capture opponents pieces or win withing its search space. 
+Here the engine's decision making is purely based on exchanging pieces and winning. The search is limited to a few seconds. The engine struggles when it can't find opportunities to capture opponents pieces or checkmate the king in its search space. 
 
 [Demo of older version (Not very good)](https://youtu.be/SBHe5fJVbHY)
 
-A few bugs were fixed and show significant improvements the engines search performance. These bug fixes made the search more efficient by preventing duplication of work. In previous commits, the MCTS implementation idly searched the same trajectory contributing no meaningful work. After the bug fix, the engine consistently searches more nodes per second. It still struggles with piece placement because it has no notion of where pieces should be. It only considers winning and the capturing opponents pieces. Also, the evaluation score is normalized to a range of -1.0 to +1.0. This way strong evaluations can be compared to absolute wins without over approximations. This fix also made the evaluations compatible with the UCB formula to balance exploration vs exploitation of the MCTS algorithm. Current development will attempt to fix these issues using a trained Neural Network (MLP).
+A few bugs were fixed and show significant improvements in the engines search performance. These bug fixes made the search more efficient by preventing duplication of work. In previous commits, when the MCTS search found a terminal position (a win loss or draw), it idly searched that same sequence of moves contributing no meaningful work. After the bug fix, the engine consistently searches more nodes per second. It still struggles with piece placement because it has no notion of where pieces should be. It only knows that capturing opponents pieces is good and winning is very good. Also, the evaluation score is normalized to a range of -1.0 to +1.0. This way strong evaluations can be compared to absolute wins without over approximations. This fix also made the evaluations compatible with the UCB formula to balance exploration vs exploitation of the MCTS algorithm. Current development will attempt to fix these issues using a trained Neural Network (MLP).
 
 [Better Demo. Monte Carlo Tree Search self play. Optimized with bug fixes.](https://youtu.be/-K6fJgHVSGQ)
 
-Current development will support a Neural Network evaluation function. Once trained this will allow the engine to perform better moves even if captures or checkmates are not discovered in the limited search space. The NN and training is done using the C++ front end of PyTorch. 
+Current development will support a Neural Network evaluation function. Once trained this will allow the engine to perform better moves even if captures or checkmates are not discovered in the limited search space. The NN and training is done using the C++ front end of PyTorch. While training convergence is being acheived, generalization from testing convergence is not. This maybe do to a small dataset. A convolutional network may solve this problem, as they generalize with even small datasets. 
 
 Also the concurrent MCTS is being fixed to increase the number of moves the algorithm search's leading to better and better decision making.
 
