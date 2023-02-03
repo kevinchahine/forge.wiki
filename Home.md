@@ -40,7 +40,7 @@ Big thanks to creators of these third party libraries and software tools:
 Here is an older demo of the engine in self play using the MiniMax search and the Materialistic evaluation function.
 Here the engine's decision making is purely based on exchanging pieces and winning. The search is limited to a few seconds. The engine struggles when it can't find opportunities to get an advantage by capture opponents pieces or win withing its search space. 
 
-[Demo of current progress](https://youtu.be/SBHe5fJVbHY)
+[Demo of older version (Not very good)](https://youtu.be/SBHe5fJVbHY)
 
 A few bugs were fixed and show significant improvements the engines search performance. These bug fixes made the search more efficient by preventing duplication of work. In previous commits, the MCTS implementation idly searched the same trajectory contributing no meaningful work. After the bug fix, the engine consistently searches more nodes per second. It still struggles with piece placement because it has no notion of where pieces should be. It only considers winning and the capturing opponents pieces. Also, the evaluation score is normalized to a range of -1.0 to +1.0. This way strong evaluations can be compared to absolute wins without over approximations. This fix also made the evaluations compatible with the UCB formula to balance exploration vs exploitation of the MCTS algorithm. Current development will attempt to fix these issues using a trained Neural Network (MLP).
 
