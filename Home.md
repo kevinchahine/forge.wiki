@@ -2,7 +2,6 @@ Welcome to the forge wiki!
 
 This page describes the forge chess engine. This chess engine is implemented in C++. The goal of this project is to develop a new and powerful chess engine which can compete with other engines including Stockfish, LC0, and SlowChess. It is a project that can be used to practice AI, ML and high performance computing. A unique feature of this engine is its ability to use different search algorithms and evaluation functions. Currently it supports decision making using: MiniMax and Monte-Carlo Tree Search (MCTS). The evaluation functions used in this engine are: materialistic, random-rollout, and neural network (MLP).
 
-https://drive.google.com/file/d/1sFAeyKVDGzrGkf6Aubf8ivdEwgzUnpOj/view?usp=share_link
 ![Forge Self Play](https://drive.google.com/file/d/1sFAeyKVDGzrGkf6Aubf8ivdEwgzUnpOj/view?usp=share_link)
 
 Here is a demo of the current version in self play. It searches using MCTS and evaluates positions by counting pieces (materialistic). Somehow, it starts by moving its central pawns like most new chess players are taught. It does this on its own without using an opening database.
